@@ -19,7 +19,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 1rem; line-height: 1.5; }
-    .container { max-width: 1280px; margin: 0 auto; }
+    .container { max-width: 1320px; margin: 0 auto; }
     header {
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem;
@@ -33,53 +33,64 @@
     .badge.offline { background: rgba(245,158,11,0.2); color: #fcd34d; }
     .btn {
       background: var(--panel); color: var(--text); border: 1px solid var(--border);
-      padding: 0.42rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.84rem;
+      padding: 0.4rem 0.75rem; border-radius: 6px; cursor: pointer; font-size: 0.82rem;
       transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;
     }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
     .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
     .btn-primary:hover { background: var(--accent-dark); color: #fff; }
+    .btn-sm { padding: 0.22rem 0.5rem; font-size: 0.76rem; }
     .btn-danger { border-color: var(--red); color: var(--red); }
     .toolbar {
       background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
       padding: 0.8rem; margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
     }
-    .layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1rem; }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem; }
     @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
     .panel {
       background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
       padding: 1rem; max-height: 76vh; overflow-y: auto;
     }
-    .panel h2 { font-size: 1rem; margin-bottom: 0.65rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
-    .line-item { padding: 0.55rem 0.35rem; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.98rem; }
-    .word { cursor: pointer; padding: 1px 3px; border-radius: 4px; transition: background 0.12s; }
+    .panel h2 { font-size: 1rem; margin-bottom: 0.65rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; }
+    .line-item {
+      padding: 0.65rem 0.45rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 0.35rem;
+    }
+    .line-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+    .line-text { font-size: 0.98rem; flex: 1; user-select: text; }
+    .line-actions { display: flex; gap: 0.3rem; flex-shrink: 0; }
+    .line-tr {
+      font-size: 0.88rem; color: #bae6fd; background: rgba(15,23,42,0.55);
+      padding: 0.35rem 0.55rem; border-radius: 5px; border-left: 3px solid var(--accent);
+    }
+    .word { cursor: pointer; padding: 1px 2px; border-radius: 3px; transition: background 0.12s; }
     .word:hover { background: rgba(56,189,248,0.28); }
     .word.saved { background: rgba(34,197,94,0.22); color: #86efac; }
-    .inline-tr { color: #94a3b8; font-size: 0.84rem; margin-left: 2px; font-style: italic; }
-    .input-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.6rem; }
+    .inline-tr { color: #94a3b8; font-size: 0.82rem; margin-left: 2px; font-style: italic; }
+    .input-group { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.65rem; }
     input[type="text"], textarea {
       width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
       border-radius: 6px; padding: 0.48rem 0.6rem; font-size: 0.88rem;
     }
     .detail-box {
       background: rgba(15,23,42,0.75); border: 1px solid var(--border); border-radius: 6px;
-      padding: 0.55rem 0.7rem; font-size: 0.83rem; color: #cbd5e1; margin-bottom: 0.65rem;
+      padding: 0.6rem 0.75rem; font-size: 0.83rem; color: #cbd5e1; margin-bottom: 0.65rem;
+      line-height: 1.55;
     }
     .row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; align-items: center; }
-    .dict-links { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0 0.85rem; }
+    .dict-links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.85rem; }
     .dict-links a {
-      font-size: 0.76rem; background: var(--bg); color: var(--accent);
-      padding: 0.22rem 0.5rem; border-radius: 4px; text-decoration: none; border: 1px solid var(--border);
+      font-size: 0.8rem; background: var(--bg); color: var(--accent); font-weight: 500;
+      padding: 0.35rem 0.65rem; border-radius: 6px; text-decoration: none; border: 1px solid var(--border);
+      transition: 0.15s;
     }
+    .dict-links a:hover { border-color: var(--accent); background: rgba(56,189,248,0.12); }
     .pool-item {
       background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
       padding: 0.5rem 0.6rem; margin-bottom: 0.45rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
     }
     .pool-meta { font-size: 0.84rem; word-break: break-word; }
     .pool-meta strong { color: var(--accent); }
-    .tabs { display: flex; gap: 0.4rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
-    .tab-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 0.88rem; padding: 0.3rem 0.6rem; border-radius: 5px; }
-    .tab-btn.active { background: var(--border); color: var(--text); font-weight: 600; }
     .hidden { display: none !important; }
     .status { font-size: 0.8rem; color: var(--muted); margin-left: auto; }
     footer {
@@ -98,7 +109,7 @@
         <a href="index.html" class="btn">← Tanıtım</a>
         <label class="btn" for="dictInput">Sözlük Yükle (.json)</label>
         <input type="file" id="dictInput" accept=".json" style="display:none" onchange="importOfflineDict(event)">
-        <button class="btn" onclick="exportBackup()">Havuz Yedekle</button>
+        <button class="btn" onclick="exportBackup()">Not Defterini Yedekle</button>
         <button class="btn" onclick="document.getElementById('backupInput').click()">Yedek Yükle</button>
         <input type="file" id="backupInput" accept=".json" style="display:none" onchange="importBackup(event)">
       </div>
@@ -107,70 +118,61 @@
     <div class="toolbar">
       <label class="btn btn-primary" for="srtInput">.SRT Yükle</label>
       <input type="file" id="srtInput" accept=".srt,.txt" style="display:none" onchange="handleSrtUpload(event)">
+      <button class="btn btn-primary" id="batchAllBtn" onclick="translateAllLinesInBatches()">Toplu Çevir</button>
+      <button class="btn" onclick="exportBilingualTxt()">İngilizce-Türkçe TXT İndir</button>
+      <button class="btn" onclick="exportPoolTxt()">Not Defterini TXT İndir</button>
       <button class="btn" onclick="toggleMerge()">Satır Birleştir: <span id="mergeState">Açık</span></button>
       <button class="btn" onclick="toggleInlineTr()">Parantez Anlam: <span id="inlineTrState">Açık</span></button>
-      <button class="btn" onclick="exportPoolTxt()">Havuzu TXT İndir</button>
       <button class="btn" onclick="clearSubtitle()">Altyazıyı Temizle</button>
       <span class="status" id="statusText">Sözlük hazırlanıyor...</span>
     </div>
 
     <div class="layout">
-      <!-- Sol Panel: Altyazı -->
+      <!-- Sol Panel: Altyazı Satırları -->
       <div class="panel">
-        <h2>Altyazı Metni <span style="font-size:0.78rem; color:var(--muted); font-weight:400;">Kelimelere tıklayarak otomatik çevirin</span></h2>
+        <h2>
+          Altyazı Metni
+          <span style="font-size:0.78rem; color:var(--muted); font-weight:400;">Kelimeye tıklayın veya fareyle kalıp seçin</span>
+        </h2>
         <div id="subtitleContainer">
           <p style="color:var(--muted); font-size:0.9rem;">
-            Henüz bir altyazı yüklenmedi. Yukarıdan bir <code>.srt</code> dosyası seçtiğinizde zaman damgaları temizlenir, yarım satırlar birleştirilir ve her kelime tıklanabilir hale gelir.
+            Henüz bir altyazı yüklenmedi. Yukarıdan bir <code>.srt</code> dosyası seçtiğinizde her satırın yanında <strong>Çevir</strong> ve <strong>Seslendir</strong> butonları aktif olur.
           </p>
         </div>
       </div>
 
-      <!-- Sağ Panel: Kelime / Toplu Çeviri / Havuz -->
+      <!-- Sağ Panel: Anlık Seçili Kelime/Kalıp Çevirisi & Not Defteri -->
       <div class="panel">
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchTab('single', this)">Kelime & Havuz</button>
-          <button class="tab-btn" onclick="switchTab('batch', this)">Toplu Çeviri</button>
+        <h2>
+          Seçili Kelime / Kalıp Çevirisi
+          <span id="sourceBadge" class="badge hidden"></span>
+        </h2>
+        <div class="input-group">
+          <input type="text" id="exprInput" placeholder="İngilizce kelime veya çok kelimeli kalıp">
+          <input type="text" id="trInput" placeholder="Türkçe anlamı (otomatik dolar veya düzenleyin)">
+          <input type="text" id="pronInput" placeholder="Türkçe okunuşu (ör: gıd morning)">
+        </div>
+        <div id="detailBox" class="detail-box hidden"></div>
+        <div class="row">
+          <button class="btn btn-primary" onclick="translateCurrent()">Çevir</button>
+          <button class="btn" onclick="smartSpeak()">🔊 Seslendir</button>
+          <button class="btn" onclick="addToPool()">+ Not Defterine Ekle</button>
+        </div>
+        <div class="dict-links" id="dictLinks">
+          <span style="font-size:0.78rem; color:var(--muted);">Ayrıntılı sözlük sorgusu için bir kelime veya kalıp seçin.</span>
         </div>
 
-        <div id="tab-single">
-          <div class="input-group">
-            <input type="text" id="exprInput" placeholder="İngilizce kelime veya çok kelimeli kalıp">
-            <input type="text" id="trInput" placeholder="Türkçe anlamı (otomatik dolar veya düzenleyin)">
-            <input type="text" id="pronInput" placeholder="Türkçe okunuşu (ör: gıd morning)">
-          </div>
-          <div id="detailBox" class="detail-box hidden"></div>
-          <div class="row">
-            <button class="btn btn-primary" onclick="translateCurrent()">Çevir</button>
-            <button class="btn" onclick="smartSpeak()">Seslendir</button>
-            <button class="btn" onclick="addToPool()">Havuza Ekle</button>
-            <span id="sourceBadge" class="badge hidden"></span>
-          </div>
-          <div class="dict-links" id="dictLinks"></div>
-
-          <hr style="border:0; border-top:1px solid var(--border); margin:0.85rem 0;">
-          <h2>Çalışma Havuzu (<span id="poolCount">0</span>)</h2>
-          <div id="poolContainer"></div>
-        </div>
-
-        <div id="tab-batch" class="hidden">
-          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.5rem;">
-            Her satıra bir İngilizce kelime veya kalıp yazın. İnternet varsa Google Çeviri, yoksa IndexedDB offline sözlük kullanılır.
-          </p>
-          <textarea id="batchInput" rows="7" placeholder="never mind
-by the way
-make sure
-figure out"></textarea>
-          <div class="row" style="margin-top:0.5rem;">
-            <button class="btn btn-primary" onclick="runBatchTranslate()">Toplu Çevir</button>
-            <button class="btn" onclick="addBatchToPool()">Tümünü Havuza Ekle</button>
-          </div>
-          <textarea id="batchOutput" rows="8" placeholder="Çeviri sonuçları burada görünecek..." readonly></textarea>
-        </div>
+        <hr style="border:0; border-top:1px solid var(--border); margin:0.9rem 0;">
+        <h2>
+          Not Defteri (<span id="poolCount">0</span>)
+          <button class="btn btn-sm" onclick="exportPoolTxt()">TXT İndir</button>
+        </h2>
+        <div id="poolContainer"></div>
       </div>
     </div>
 
     <footer>
-      <p>İngilizce Altyazı Stüdyosu • IndexedDB Büyük Sözlük & Hibrit Çeviri/Seslendirme</p>
+      <p>İngilizce Altyazı Stüdyosu • Hibrit Online/Offline Çeviri, Satır Bazlı Seslendirme & IndexedDB Büyük Sözlük</p>
       <p style="margin-top:0.3rem; color:var(--text); font-weight:600;">by Orçun AYDIN</p>
     </footer>
   </div>
@@ -211,20 +213,17 @@ figure out"></textarea>
       "while": "(bağ.) iken", "without": "(e.) olmadan", "worry": "(f./i.) endişelenmek, endişe"
     };
 
-    // --- IndexedDB Kurulumu (Büyük 30k-45k kelimelik sözlükler için) ---
+    // --- IndexedDB Kurulumu ---
     const DB_NAME = "EnSubStudioDB";
     const DB_STORE = "dict";
     let idb = null;
-    let dictCount = 0;
 
     function openDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = e => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) {
-            db.createObjectStore(DB_STORE);
-          }
+          if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
         };
         req.onsuccess = e => { idb = e.target.result; resolve(idb); };
         req.onerror = e => reject(e.target.error);
@@ -266,9 +265,9 @@ figure out"></textarea>
 
     async function refreshDictStatus(prefixMsg) {
       const c = await idbCount();
-      dictCount = c + Object.keys(BUILTIN_DICT).length;
+      const total = c + Object.keys(BUILTIN_DICT).length;
       const label = prefixMsg ? `${prefixMsg} • ` : "";
-      updateStatus(`${label}Offline sözlük: ${dictCount.toLocaleString("tr-TR")} kayıt`);
+      updateStatus(`${label}Offline sözlük: ${total.toLocaleString("tr-TR")} kayıt`);
     }
 
     async function tryAutoLoadExternalDict() {
@@ -280,14 +279,16 @@ figure out"></textarea>
           await idbBulkPut(data);
           await refreshDictStatus("sozluk.json yüklendi");
         }
-      } catch (_) { /* Aynı klasörde sozluk.json yoksa sessiz geç */ }
+      } catch (_) {}
     }
 
+    // --- Uygulama Durumu ---
     let pool = JSON.parse(localStorage.getItem("en_sub_studio_pool") || "[]");
     let mergeLines = true;
     let showInlineTr = true;
     let rawSrtText = "";
-    let lastBatchResults = [];
+    let currentLines = [];
+    let lineTranslations = {}; // { index: "Türkçe çeviri" }
 
     function updateNetBadge() {
       const badge = document.getElementById("netBadge");
@@ -306,14 +307,7 @@ figure out"></textarea>
       document.getElementById("statusText").textContent = msg;
     }
 
-    function switchTab(name, btn) {
-      document.getElementById("tab-single").classList.toggle("hidden", name !== "single");
-      document.getElementById("tab-batch").classList.toggle("hidden", name !== "batch");
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    // --- Hibrit Çeviri: Önce Online Google, yoksa IndexedDB Offline Sözlük ---
+    // --- Hibrit Çeviri (Online Google Çeviri + Diğer Anlamlar -> yoksa Offline Sözlük) ---
     async function lookupOffline(lower) {
       const fromIdb = await idbGet(lower);
       if (fromIdb) return fromIdb;
@@ -323,27 +317,36 @@ figure out"></textarea>
 
     async function hybridTranslate(text) {
       const clean = text.trim();
-      if (!clean) return { tr: "", full: "", source: "none" };
+      if (!clean) return { tr: "", full: "", alts: [], source: "none" };
       const lower = clean.toLowerCase();
       const offlineVal = await lookupOffline(lower);
 
       if (navigator.onLine) {
         try {
-          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q=${encodeURIComponent(clean)}`;
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&dt=bd&q=${encodeURIComponent(clean)}`;
           const res = await fetch(url);
           if (res.ok) {
             const data = await res.json();
             const tr = data[0].map(part => part[0]).join("").trim();
-            if (tr) return { tr, full: offlineVal || "", source: "Google" };
+            const alts = [];
+
+            if (Array.isArray(data[1])) {
+              data[1].forEach(group => {
+                const pos = group[0];
+                const terms = Array.isArray(group[1]) ? group[1].slice(0, 8) : [];
+                if (terms.length) alts.push({ pos, terms });
+              });
+            }
+
+            if (tr) return { tr, full: offlineVal || "", alts, source: "Google" };
           }
-        } catch (_) { /* İnternet/CORS hatasında offline'a düş */ }
+        } catch (_) {}
       }
 
       if (offlineVal) {
-        const shortTr = offlineVal.split("|")[0].trim();
-        return { tr: shortTr, full: offlineVal, source: "Offline Sözlük" };
+        return { tr: offlineVal.split("|")[0].trim(), full: offlineVal, alts: [], source: "Offline Sözlük" };
       }
-      return { tr: "", full: "", source: "Bulunamadı" };
+      return { tr: "", full: "", alts: [], source: "Bulunamadı" };
     }
 
     async function translateCurrent() {
@@ -366,15 +369,116 @@ figure out"></textarea>
         badge.className = "badge offline";
       }
 
+      const htmlParts = [];
+      if (result.alts && result.alts.length) {
+        const posMap = {
+          noun: "İsim",
+          verb: "Fiil",
+          adjective: "Sıfat",
+          adverb: "Zarf",
+          preposition: "Edat",
+          conjunction: "Bağlaç",
+          pronoun: "Zamir",
+          interjection: "Ünlem"
+        };
+        result.alts.forEach(group => {
+          const label = posMap[group.pos] || group.pos;
+          htmlParts.push(`<div><strong style="color:var(--accent);">${label}:</strong> ${group.terms.join(", ")}</div>`);
+        });
+      }
+
       if (result.full && result.full.includes("|")) {
-        detailBox.textContent = result.full;
+        htmlParts.push(`<div style="margin-top:0.35rem; border-top:1px solid var(--border); padding-top:0.3rem;">${result.full}</div>`);
+      }
+
+      if (htmlParts.length) {
+        detailBox.innerHTML = htmlParts.join("");
         detailBox.classList.remove("hidden");
       } else {
         detailBox.classList.add("hidden");
       }
     }
 
-    // --- Tek Buton Akıllı Seslendirme ---
+    // --- Tek Satır Çeviri (Online Google -> yoksa Offline) ---
+    async function translateSingleLine(idx) {
+      const line = currentLines[idx];
+      if (!line) return;
+      updateStatus(`${idx + 1}. satır çevriliyor...`);
+      const res = await hybridTranslate(line);
+      if (res.tr) {
+        lineTranslations[idx] = res.tr;
+        renderLineTranslationBox(idx, res.tr);
+        updateStatus(`${idx + 1}. satır çevrildi (${res.source}).`);
+      } else {
+        updateStatus(`${idx + 1}. satır için çeviri bulunamadı.`);
+      }
+    }
+
+    function renderLineTranslationBox(idx, trText) {
+      let box = document.getElementById(`line-tr-${idx}`);
+      if (!box) {
+        const parent = document.getElementById(`line-item-${idx}`);
+        if (!parent) return;
+        box = document.createElement("div");
+        box.id = `line-tr-${idx}`;
+        box.className = "line-tr";
+        parent.appendChild(box);
+      }
+      box.textContent = trText;
+    }
+
+    // --- Üstteki Toplu Çevir (Online Google -> yoksa Offline) ---
+    async function translateAllLinesInBatches() {
+      if (!currentLines.length) return alert("Önce bir .srt dosyası yükleyin.");
+      const BATCH_SIZE = 25;
+      const btn = document.getElementById("batchAllBtn");
+      btn.disabled = true;
+
+      const total = currentLines.length;
+      for (let i = 0; i < total; i += BATCH_SIZE) {
+        const chunk = currentLines.slice(i, i + BATCH_SIZE);
+        const end = Math.min(i + BATCH_SIZE, total);
+        updateStatus(`Toplu çeviri: ${i + 1}-${end} / ${total}...`);
+
+        let batchSuccess = false;
+        if (navigator.onLine) {
+          try {
+            const joined = chunk.join("\n");
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q=${encodeURIComponent(joined)}`;
+            const res = await fetch(url);
+            if (res.ok) {
+              const data = await res.json();
+              const fullText = data[0].map(p => p[0]).join("");
+              const translatedLines = fullText.split("\n");
+              if (translatedLines.length === chunk.length) {
+                translatedLines.forEach((tr, offset) => {
+                  const idx = i + offset;
+                  lineTranslations[idx] = tr.trim();
+                  renderLineTranslationBox(idx, tr.trim());
+                });
+                batchSuccess = true;
+              }
+            }
+          } catch (_) {}
+        }
+
+        if (!batchSuccess) {
+          for (let offset = 0; offset < chunk.length; offset++) {
+            const idx = i + offset;
+            const r = await hybridTranslate(chunk[offset]);
+            if (r.tr) {
+              lineTranslations[idx] = r.tr;
+              renderLineTranslationBox(idx, r.tr);
+            }
+          }
+        }
+      }
+
+      btn.disabled = false;
+      updateStatus(`Toplu çeviri tamamlandı (${total} satır).`);
+    }
+
+    // --- Akıllı Seslendirme (Online Google -> Offline speechSynthesis) ---
     function smartSpeak(overrideText) {
       const text = (overrideText || document.getElementById("exprInput").value).trim();
       if (!text) return;
@@ -385,61 +489,27 @@ figure out"></textarea>
         const u = new SpeechSynthesisUtterance(text);
         u.lang = "en-US";
         window.speechSynthesis.speak(u);
-        updateStatus("Yerel seslendirme kullanıldı.");
       };
 
       if (navigator.onLine) {
         const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(text)}`;
         const audio = new Audio(url);
-        audio.play()
-          .then(() => updateStatus("Google seslendirme oynatıldı."))
-          .catch(() => fallbackLocal());
+        audio.play().catch(() => fallbackLocal());
       } else {
         fallbackLocal();
       }
     }
 
-    // --- Toplu Çeviri ---
-    async function runBatchTranslate() {
-      const raw = document.getElementById("batchInput").value;
-      const lines = raw.split(/\n+/).map(l => l.trim()).filter(Boolean);
-      if (!lines.length) return;
-      lastBatchResults = [];
-      const out = [];
-      updateStatus("Toplu çeviri yapılıyor...");
-
-      for (const line of lines) {
-        const r = await hybridTranslate(line);
-        const meaning = r.tr || "-";
-        lastBatchResults.push({ en: line, tr: meaning, pron: "-" });
-        out.push(`${line} - ${meaning} - "-"`);
-      }
-      document.getElementById("batchOutput").value = out.join("\n");
-      updateStatus(`${lines.length} ifade çevrildi.`);
-    }
-
-    function addBatchToPool() {
-      if (!lastBatchResults.length) return alert("Önce toplu çeviri yapın.");
-      let added = 0;
-      for (const item of lastBatchResults) {
-        if (!pool.some(p => p.en.toLowerCase() === item.en.toLowerCase())) {
-          pool.unshift(item);
-          added++;
-        }
-      }
-      savePool();
-      updateStatus(`${added} yeni ifade havuza eklendi.`);
-    }
-
-    // --- SRT İşleme ---
+    // --- SRT İşleme & Kalıp Seçimi ---
     function handleSrtUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(evt) {
         rawSrtText = evt.target.result;
+        lineTranslations = {};
         renderSubtitles(rawSrtText);
-        updateStatus(`${file.name} yüklendi.`);
+        updateStatus(`${file.name} yüklendi (${currentLines.length} satır).`);
       };
       reader.readAsText(file, "UTF-8");
     }
@@ -470,58 +540,99 @@ figure out"></textarea>
 
     function renderSubtitles(content) {
       const container = document.getElementById("subtitleContainer");
-      const lines = parseSrt(content);
+      currentLines = parseSrt(content);
       const poolMap = new Map(pool.map(p => [p.en.toLowerCase(), p.tr]));
       container.innerHTML = "";
 
-      lines.forEach(line => {
-        const div = document.createElement("div");
-        div.className = "line-item";
+      currentLines.forEach((line, idx) => {
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "line-item";
+        itemDiv.id = `line-item-${idx}`;
+
+        const topDiv = document.createElement("div");
+        topDiv.className = "line-top";
+
+        const textDiv = document.createElement("div");
+        textDiv.className = "line-text";
         line.split(/(\s+)/).forEach(token => {
           if (/^\s+$/.test(token)) {
-            div.appendChild(document.createTextNode(token));
+            textDiv.appendChild(document.createTextNode(token));
           } else {
             const cleanWord = token.replace(/^[^\w']+|[^\w']+$/g, "");
             const key = cleanWord.toLowerCase();
             const span = document.createElement("span");
             span.className = "word" + (poolMap.has(key) ? " saved" : "");
             span.textContent = token;
-            span.onclick = () => selectWord(cleanWord || token);
-            div.appendChild(span);
+            span.onclick = () => {
+              const sel = window.getSelection().toString().trim();
+              if (sel && sel.includes(" ")) return;
+              selectExpression(cleanWord || token);
+            };
+            textDiv.appendChild(span);
 
             if (showInlineTr && poolMap.has(key) && poolMap.get(key) !== "-") {
               const trSpan = document.createElement("span");
               trSpan.className = "inline-tr";
               trSpan.textContent = `(${poolMap.get(key)})`;
-              div.appendChild(trSpan);
+              textDiv.appendChild(trSpan);
             }
           }
         });
-        container.appendChild(div);
+
+        const actionsDiv = document.createElement("div");
+        actionsDiv.className = "line-actions";
+        actionsDiv.innerHTML = `
+          <button class="btn btn-sm" onclick="translateSingleLine(${idx})" title="Bu satırı çevir">Çevir</button>
+          <button class="btn btn-sm" onclick="smartSpeak(currentLines[${idx}])" title="Bu satırı seslendir">🔊</button>
+        `;
+
+        topDiv.appendChild(textDiv);
+        topDiv.appendChild(actionsDiv);
+        itemDiv.appendChild(topDiv);
+
+        if (lineTranslations[idx]) {
+          const trDiv = document.createElement("div");
+          trDiv.id = `line-tr-${idx}`;
+          trDiv.className = "line-tr";
+          trDiv.textContent = lineTranslations[idx];
+          itemDiv.appendChild(trDiv);
+        }
+
+        container.appendChild(itemDiv);
       });
     }
 
-    function selectWord(word) {
-      document.getElementById("exprInput").value = word;
+    document.getElementById("subtitleContainer").addEventListener("mouseup", () => {
+      const sel = window.getSelection().toString().replace(/\s+/g, " ").trim();
+      if (sel && sel.length >= 2 && sel.includes(" ")) {
+        selectExpression(sel);
+      }
+    });
+
+    function selectExpression(expr) {
+      document.getElementById("exprInput").value = expr;
       document.getElementById("trInput").value = "";
       translateCurrent();
     }
 
+    // --- Dış Sözlük Bağlantı Butonları ---
     function updateDictLinks(word) {
       const links = document.getElementById("dictLinks");
-      if (!word) { links.innerHTML = ""; return; }
+      if (!word) {
+        links.innerHTML = '<span style="font-size:0.78rem; color:var(--muted);">Ayrıntılı sözlük sorgusu için bir kelime veya kalıp seçin.</span>';
+        return;
+      }
       const enc = encodeURIComponent(word);
       links.innerHTML = `
-        <a href="https://translate.google.com/?sl=en&tl=tr&text=${enc}&op=translate" target="_blank">Google Çeviri</a>
-        <a href="https://dictionary.cambridge.org/dictionary/english/${enc}" target="_blank">Cambridge</a>
-        <a href="https://www.oxfordlearnersdictionaries.com/definition/english/${enc}" target="_blank">Oxford</a>
-        <a href="https://context.reverso.net/translation/english-turkish/${enc}" target="_blank">Reverso Context</a>
+        <a href="https://translate.google.com/?sl=en&tl=tr&text=${enc}&op=translate" target="_blank" rel="noopener">Google Çeviri'de Aç ↗</a>
+        <a href="https://context.reverso.net/translation/english-turkish/${enc}" target="_blank" rel="noopener">Reverso Context'te Aç ↗</a>
+        <a href="https://dictionary.cambridge.org/dictionary/english/${enc}" target="_blank" rel="noopener">Cambridge'de Aç ↗</a>
       `;
     }
 
     document.getElementById("exprInput").addEventListener("input", e => updateDictLinks(e.target.value.trim()));
 
-    // --- Havuz & Büyük Sözlük Yükleme ---
+    // --- Not Defteri & Sözlük Yönetimi ---
     function savePool() {
       localStorage.setItem("en_sub_studio_pool", JSON.stringify(pool));
       renderPool();
@@ -538,7 +649,7 @@ figure out"></textarea>
       else pool.unshift({ en, tr, pron });
       document.getElementById("pronInput").value = "";
       savePool();
-      updateStatus(`"${en}" havuza kaydedildi.`);
+      updateStatus(`"${en}" not defterine kaydedildi.`);
     }
 
     function removeFromPool(index) {
@@ -556,8 +667,8 @@ figure out"></textarea>
         div.innerHTML = `
           <div class="pool-meta"><strong>${item.en}</strong> - ${item.tr} - "${item.pron}"</div>
           <div style="display:flex; gap:0.25rem;">
-            <button class="btn" style="padding:0.18rem 0.45rem;" onclick="smartSpeak('${item.en.replace(/'/g, "\\'")}')">🔊</button>
-            <button class="btn btn-danger" style="padding:0.18rem 0.45rem;" onclick="removeFromPool(${idx})">Sil</button>
+            <button class="btn btn-sm" onclick="smartSpeak('${item.en.replace(/'/g, "\\'")}')">🔊</button>
+            <button class="btn btn-sm btn-danger" onclick="removeFromPool(${idx})">Sil</button>
           </div>
         `;
         container.appendChild(div);
@@ -586,13 +697,22 @@ figure out"></textarea>
     }
 
     function exportPoolTxt() {
-      if (!pool.length) return alert("Havuz boş.");
+      if (!pool.length) return alert("Not defteri boş.");
       const text = pool.map(i => `${i.en} - ${i.tr} - "${i.pron}"`).join("\n");
-      downloadFile("ingilizce_kelime_havuzu.txt", text, "text/plain;charset=utf-8");
+      downloadFile("ingilizce_not_defteri.txt", text, "text/plain;charset=utf-8");
+    }
+
+    function exportBilingualTxt() {
+      if (!currentLines.length) return alert("Önce bir .srt dosyası yükleyin.");
+      const blocks = currentLines.map((line, idx) => {
+        const tr = lineTranslations[idx] || "[Çevrilmedi]";
+        return `${line}\n${tr}`;
+      });
+      downloadFile("ingilizce_turkce_altyazi.txt", blocks.join("\n\n"), "text/plain;charset=utf-8");
     }
 
     function exportBackup() {
-      downloadFile("ingilizce_studyo_havuz_yedek.json", JSON.stringify(pool, null, 2), "application/json");
+      downloadFile("ingilizce_not_defteri_yedek.json", JSON.stringify(pool, null, 2), "application/json");
     }
 
     function importBackup(e) {
@@ -605,7 +725,7 @@ figure out"></textarea>
           if (Array.isArray(data)) {
             pool = data;
             savePool();
-            updateStatus("Havuz yedeği geri yüklendi.");
+            updateStatus("Not defteri yedeği geri yüklendi.");
           }
         } catch {
           alert("Geçersiz yedek dosyası.");
@@ -638,6 +758,8 @@ figure out"></textarea>
 
     function clearSubtitle() {
       rawSrtText = "";
+      currentLines = [];
+      lineTranslations = {};
       document.getElementById("subtitleContainer").innerHTML = '<p style="color:var(--muted); font-size:0.9rem;">Altyazı temizlendi.</p>';
       updateStatus("Altyazı temizlendi.");
     }
